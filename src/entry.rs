@@ -32,30 +32,30 @@ pub struct Entry {
 static SIZE_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)(\d*\.?\d*)\s*([kmgtp])i?b|(\d*\.?\d*)\s*([kmgtp]|b)|(\d*\.?\d*)").unreachable());
 
+// Format to try to parse dates
+const PARSE_FORMATS: [&str; 15] = [
+    "%Y-%m-%d %H:%M",       // 2023-12-03 17:33
+    "%d-%b-%Y %H:%M",       // 05-Apr-2024 11:59
+    "%Y-%b-%d %H:%M",       // 2021-May-25 20:15
+    "%Y-%m-%d %H:%M:%S",    // 2023-12-03 17:33:19
+    "%d-%b-%Y %H:%M:%S",    // 05-Apr-2024 11:59:30
+    "%Y-%b-%d %H:%M:%S",    // 2021-May-25 20:15:46
+    "%Y/%m/%d %H:%M:%S",    // 2025/10/21 21:53:58
+    "%m/%d/%Y %r %:z",      // 05/31/2025 01:54:45 PM +00:00
+    "%Y-%m-%dT%H:%MZ",      // 2025-10-20T14:17Z
+    "%d-%m-%Y | %H:%M",     // 20-10-2025 | 13:52
+    "%Y-%m-%d %H:%M %Z",    // 2025-10-20 16:17 CEST
+    "%Y-%m-%d %H:%M:%S %Z", // 2025-09-06 18:15:23 CST
+    "%B %d, %Y %H:%M",      // October 21, 2025 20:53
+    "%d %b %Y %H:%M:%S %z", // 06 Sep 2025 10:15:23 +0000
+    "%d-%m-%Y %H:%M",       // 21-10-2025 14:19
+];
+
 // Tries to parse a string that should contain a date
 // with an array of known formats
 fn try_parse_date(date: &str) -> Option<NaiveDateTime> {
     if date.len() > 3 && date.contains(':') {
-        // Format to try to parse dates
-        let parse_format = [
-            "%Y-%m-%d %H:%M",       // 2023-12-03 17:33
-            "%d-%b-%Y %H:%M",       // 05-Apr-2024 11:59
-            "%Y-%b-%d %H:%M",       // 2021-May-25 20:15
-            "%Y-%m-%d %H:%M:%S",    // 2023-12-03 17:33:19
-            "%d-%b-%Y %H:%M:%S",    // 05-Apr-2024 11:59:30
-            "%Y-%b-%d %H:%M:%S",    // 2021-May-25 20:15:46
-            "%Y/%m/%d %H:%M:%S",    // 2025/10/21 21:53:58
-            "%m/%d/%Y %r %:z",      // 05/31/2025 01:54:45 PM +00:00
-            "%Y-%m-%dT%H:%MZ",      // 2025-10-20T14:17Z
-            "%d-%m-%Y | %H:%M",     // 20-10-2025 | 13:52
-            "%Y-%m-%d %H:%M %Z",    // 2025-10-20 16:17 CEST
-            "%Y-%m-%d %H:%M:%S %Z", // 2025-09-06 18:15:23 CST
-            "%B %d, %Y %H:%M",      // October 21, 2025 20:53
-            "%d %b %Y %H:%M:%S %z", // 06 Sep 2025 10:15:23 +0000
-            "%d-%m-%Y %H:%M",       // 21-10-2025 14:19
-        ];
-
-        for pf in parse_format {
+        for pf in PARSE_FORMATS {
             match NaiveDateTime::parse_from_str(date, pf) {
                 Ok(d) => {
                     trace!("Successfully parsed date ({date}) with format '{pf}'");

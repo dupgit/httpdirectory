@@ -1,3 +1,7 @@
+0.21.3
+ * try_parse_date() now uses a const vector filled once at compile time as
+   it may only change at release time
+
 0.21.2
  * fixed filtering_bench benchmark that was broken due to 0.21 refactoring
 
