@@ -1,5 +1,6 @@
 extern crate httpdirectory;
 use httpdirectory::httpdirectory::HttpDirectory;
+
 use httpmock::prelude::*;
 use unwrap_unreachable::UnwrapUnreachable;
 mod common;

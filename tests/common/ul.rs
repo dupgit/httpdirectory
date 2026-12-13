@@ -3,6 +3,7 @@ use httpdirectory::{
     httpdirectory::{HttpDirectory, get_entries_from_body},
     httpdirectoryentry::{EntryType, HttpDirectoryEntry, assert_entry},
 };
+
 use httpmock::prelude::*;
 
 const DEBIAN_UL_INPUT: &str = r##"

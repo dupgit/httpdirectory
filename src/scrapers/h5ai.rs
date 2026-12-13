@@ -3,6 +3,7 @@ use crate::{
     httpdirectoryentry::HttpDirectoryEntry,
     scrape::scrape_table,
 };
+
 use scraper::{Html, Selector};
 
 // when getting the website's htwl we get a version with

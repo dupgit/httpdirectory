@@ -2,6 +2,7 @@ use crate::{
     HTTPDIR_USER_AGENT,
     error::{HttpDirError, ParseResultExt, ReqwestResultExt, Result},
 };
+
 use reqwest::{Client, Response, StatusCode};
 use std::time::Duration;
 use tracing::{error, trace};

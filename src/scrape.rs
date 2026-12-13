@@ -4,6 +4,7 @@ use crate::{
     httpdirectoryentry::HttpDirectoryEntry,
     scrapers::{h5ai::scrape_h5ai, miniserve::scrape_miniserve, snt::scrape_snt, stil::scrape_stil, ul::scrape_ul},
 };
+
 use scraper::{ElementRef, Html, Selector};
 use tracing::{debug, info, trace, warn};
 use unwrap_unreachable::UnwrapUnreachable;

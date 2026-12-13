@@ -3,6 +3,7 @@ use crate::{
     httpdirectoryentry::HttpDirectoryEntry,
     scrape::scrape_table,
 };
+
 use scraper::{Html, Selector};
 use tracing::trace;
 

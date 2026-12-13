@@ -3,6 +3,7 @@ use crate::{
     httpdirectoryentry::HttpDirectoryEntry,
     scrape::{are_table_headers_present, build_entry, extract_col_text, extract_link, remove_empty_cell},
 };
+
 use scraper::{ElementRef, Html, Selector};
 use tracing::trace;
 

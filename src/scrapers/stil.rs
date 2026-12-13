@@ -2,6 +2,7 @@ use crate::{
     error::{Result, SelectorResultExt},
     httpdirectoryentry::HttpDirectoryEntry,
 };
+
 use scraper::{Html, Selector};
 use tracing::trace;
 

@@ -3,6 +3,7 @@ use httpdirectory::{
     httpdirectory::HttpDirectory, httpdirectory::get_entries_from_body, httpdirectoryentry::EntryType,
     httpdirectoryentry::HttpDirectoryEntry, httpdirectoryentry::assert_entry,
 };
+
 use httpmock::prelude::*;
 use unwrap_unreachable::UnwrapUnreachable;
 

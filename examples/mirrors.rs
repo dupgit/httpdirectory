@@ -1,6 +1,8 @@
-use colored::Colorize;
 use httpdirectory::httpdirectory::HttpDirectory;
 use httpdirectory::stats::Stats;
+mod common;
+
+use colored::Colorize;
 use std::fmt::Display;
 use std::fs::File;
 use std::io::{self, BufRead};
@@ -8,8 +10,6 @@ use std::path::Path;
 use std::sync::Arc;
 use tokio::sync::Semaphore;
 use tokio::task::JoinSet;
-
-mod common;
 
 // The output is wrapped in a Result to allow matching on errors.
 // Returns an Iterator to the Reader of the lines of the file.

@@ -1,5 +1,4 @@
-use crate::DATE_FORMAT;
-use crate::date::get_date_from_inputs;
+use crate::{DATE_FORMAT, date::get_date_from_inputs};
 
 use jiff::civil::DateTime;
 use regex::Regex;

@@ -5,6 +5,7 @@ use crate::{
     scrape::scrape_body,
     stats::Stats,
 };
+
 use regex::Regex;
 use reqwest::Url;
 use std::fmt;
