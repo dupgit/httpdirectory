@@ -6,6 +6,8 @@
    * removing abbreviated time zones before parsing a date
  * Breaking change: HttpDirectory now uses jiff instead of chrono. Entry date
    is now a jiff::civil::DateTime instead of chrono::NaiveDateTime
+ * refactor: uses a single const for date format instead of multiple
+   hard coded strings
 
 0.21.2
  * fixed filtering_bench benchmark that was broken due to 0.21 refactoring

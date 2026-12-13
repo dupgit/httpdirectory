@@ -1,4 +1,5 @@
 use crate::entry::Entry;
+
 use jiff::civil::DateTime;
 use regex::Regex;
 use std::cmp::Ordering;
@@ -195,6 +196,10 @@ impl fmt::Display for HttpDirectoryEntry {
     }
 }
 
+/// Needed for assert_entry() test helper function
+#[cfg(any(test, feature = "test-helpers"))]
+use crate::DATE_FORMAT;
+
 /// Helper Enum for tests. This is not intended to be used for
 /// any other usage than tests.
 #[cfg(any(test, feature = "test-helpers"))]
@@ -227,7 +232,7 @@ pub fn assert_entry(
             assert_eq!(entry.size(), size);
             assert_eq!(entry.name(), name);
             if let Some(entry_date) = entry.date() {
-                let entry_date_str = entry_date.strftime("%Y-%m-%d %H:%M").to_string();
+                let entry_date_str = entry_date.strftime(DATE_FORMAT).to_string();
                 assert_eq!(entry_date_str, date_str);
             }
         }
@@ -236,7 +241,7 @@ pub fn assert_entry(
             assert_eq!(entry.size(), size);
             assert_eq!(entry.name(), name);
             if let Some(entry_date) = entry.date() {
-                let entry_date_str = entry_date.strftime("%Y-%m-%d %H:%M").to_string();
+                let entry_date_str = entry_date.strftime(DATE_FORMAT).to_string();
                 assert_eq!(entry_date_str, date_str);
             }
         }
