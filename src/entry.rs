@@ -1,5 +1,5 @@
 use crate::date::get_date_from_inputs;
-use chrono::NaiveDateTime;
+use jiff::civil::DateTime;
 use regex::Regex;
 use std::sync::LazyLock;
 use std::{cmp::Ordering, fmt};
@@ -16,7 +16,7 @@ pub struct Entry {
     link: String,
 
     /// Date of that file or directory
-    date: Option<NaiveDateTime>,
+    date: Option<DateTime>,
 
     /// Apparent size as reported by the HTTP page used for printing
     apparent_size: String,
@@ -172,7 +172,7 @@ impl Entry {
         trace!("name: {name}, date: {date}, size: {size}, link: {link}");
         let name = name.to_string();
         let link = link.to_string();
-        let ndt_date: Option<NaiveDateTime>;
+        let ndt_date: Option<DateTime>;
         let guessed_size: &str;
 
         if let Some((date, parsed_size)) = get_date_from_inputs(date, size, false) {
@@ -226,7 +226,7 @@ impl Entry {
 
     /// Returns the date of the file or directory
     #[must_use]
-    pub fn date(&self) -> Option<NaiveDateTime> {
+    pub fn date(&self) -> Option<DateTime> {
         self.date
     }
 
@@ -264,7 +264,7 @@ impl Entry {
 impl fmt::Display for Entry {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.date {
-            Some(date) => write!(f, "{:>9}  {}  {}", self.apparent_size, date.format("%Y-%m-%d %H:%M"), self.name),
+            Some(date) => write!(f, "{:>9}  {}  {}", self.apparent_size, date.strftime("%Y-%m-%d %H:%M"), self.name),
             None => write!(f, "{:>9}  {:>16}  {}", self.apparent_size, "", self.name),
         }
     }
@@ -481,105 +481,105 @@ mod tests {
     #[test]
     fn test_date_format_1() {
         let entry = Entry::new("name", "link", "2023-12-03 17:33", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2023-12-03 17:33");
     }
 
     #[test]
     fn test_date_format_2() {
         let entry = Entry::new("name", "link", "05-Apr-2024 11:59", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2024-04-05 11:59");
     }
 
     #[test]
     fn test_date_format_3() {
         let entry = Entry::new("name", "link", "2021-May-25 20:15", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2021-05-25 20:15");
     }
 
     #[test]
     fn test_date_format_4() {
         let entry = Entry::new("name", "link", "2023-12-03 17:33:19", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2023-12-03 17:33");
     }
 
     #[test]
     fn test_date_format_5() {
         let entry = Entry::new("name", "link", "05-Apr-2024 11:59:30", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2024-04-05 11:59");
     }
 
     #[test]
     fn test_date_format_6() {
         let entry = Entry::new("name", "link", "2021-May-25 20:15:46", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2021-05-25 20:15");
     }
 
     #[test]
     fn test_date_format_7() {
         let entry = Entry::new("name", "link", "2025/10/21 21:53:58", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-10-21 21:53");
     }
 
     #[test]
     fn test_date_format_8() {
         let entry = Entry::new("name", "link", "05/31/2025 01:54:45 PM +00:00", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-05-31 13:54");
     }
 
     #[test]
     fn test_date_format_9() {
         let entry = Entry::new("name", "link", "2025-10-20T14:17Z", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-10-20 14:17");
     }
 
     #[test]
     fn test_date_format_10() {
         let entry = Entry::new("name", "link", "20-10-2025 | 13:52", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-10-20 13:52");
     }
 
     #[test]
     fn test_date_format_11() {
         let entry = Entry::new("name", "link", "2025-10-20 16:17 CEST", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-10-20 16:17");
     }
 
     #[test]
     fn test_date_format_12() {
         let entry = Entry::new("name", "link", "2025-09-06 18:15:23 CST", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-09-06 18:15");
     }
 
     #[test]
     fn test_date_format_13() {
         let entry = Entry::new("name", "link", "October 21, 2025 20:53", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-10-21 20:53");
     }
 
     #[test]
     fn test_date_format_14() {
         let entry = Entry::new("name", "link", "06 Sep 2025 10:15:23 +0000", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-09-06 10:15");
     }
 
     #[test]
     fn test_date_format_15() {
         let entry = Entry::new("name", "link", "21-10-2025 14:19", "4.0 kib");
-        let date_str = entry.date.unreachable().format("%Y-%m-%d %H:%M").to_string();
+        let date_str = entry.date.unreachable().strftime("%Y-%m-%d %H:%M").to_string();
         assert_eq!(date_str, "2025-10-21 14:19");
     }
 

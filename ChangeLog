@@ -1,6 +1,11 @@
-0.21.3
+0.22.0
  * try_parse_date() now uses a const vector filled once at compile time as
    it may only change at release time
+ * as chrono is unmaintained some changes were made to migrate to jiff :
+   * refactor: date parsing funtions got its own module
+   * removing abbreviated time zones before parsing a date
+ * Breaking change: HttpDirectory now uses jiff instead of chrono. Entry date
+   is now a jiff::civil::DateTime instead of chrono::NaiveDateTime
 
 0.21.2
  * fixed filtering_bench benchmark that was broken due to 0.21 refactoring

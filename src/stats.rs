@@ -1,4 +1,4 @@
-use chrono::NaiveDateTime;
+use jiff::civil::DateTime;
 use std::fmt;
 
 /// Gives statistics about an `HttpDirectoryEntry`
@@ -34,7 +34,7 @@ impl Stats {
         self
     }
 
-    pub(crate) fn add_directory(&mut self, dir_date: Option<NaiveDateTime>) -> &Self {
+    pub(crate) fn add_directory(&mut self, dir_date: Option<DateTime>) -> &Self {
         self.dirs += 1;
         match dir_date {
             Some(_) => self.with_date += 1,
@@ -43,7 +43,7 @@ impl Stats {
         self
     }
 
-    pub(crate) fn add_file(&mut self, file_date: Option<NaiveDateTime>, file_size: Option<usize>) -> &Self {
+    pub(crate) fn add_file(&mut self, file_date: Option<DateTime>, file_size: Option<usize>) -> &Self {
         self.files += 1;
         if let Some(size) = file_size {
             self.total_size += size as u64;

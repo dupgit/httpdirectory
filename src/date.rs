@@ -1,4 +1,4 @@
-use chrono::NaiveDateTime;
+use jiff::civil::DateTime;
 use tracing::trace;
 
 const ABBRV_TZ: [&str; 200] = [
@@ -239,11 +239,11 @@ fn remove_trailing_abbrv_tz(date: &str) -> &str {
 
 // Tries to parse a string that should contain a date
 // with an array of known formats
-fn try_parse_date(date: &str) -> Option<NaiveDateTime> {
+fn try_parse_date(date: &str) -> Option<DateTime> {
     if date.len() > 3 && date.contains(':') {
         let no_tz_date = remove_trailing_abbrv_tz(date);
         for pf in PARSE_FORMATS {
-            match NaiveDateTime::parse_from_str(no_tz_date, pf) {
+            match DateTime::strptime(pf, no_tz_date) {
                 Ok(d) => {
                     trace!("Successfully parsed date ({date}) with format '{pf}'");
                     return Some(d);
@@ -260,7 +260,7 @@ fn try_parse_date(date: &str) -> Option<NaiveDateTime> {
 // reversed is true when we are already testing size instead of date
 // so there is no need to reverse twice.
 #[cfg_attr(feature = "hotpath", hotpath::measure)]
-pub fn get_date_from_inputs<'a>(date: &'a str, size: &'a str, reversed: bool) -> Option<(NaiveDateTime, &'a str)> {
+pub fn get_date_from_inputs<'a>(date: &'a str, size: &'a str, reversed: bool) -> Option<(DateTime, &'a str)> {
     if let Some(parsed_date) = try_parse_date(date) {
         Some((parsed_date, size))
     } else if !reversed {
