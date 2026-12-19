@@ -43,10 +43,10 @@ impl Stats {
         self
     }
 
-    pub(crate) fn add_file(&mut self, file_date: Option<DateTime>, file_size: Option<usize>) -> &Self {
+    pub(crate) fn add_file(&mut self, file_date: Option<DateTime>, file_size: Option<u64>) -> &Self {
         self.files += 1;
         if let Some(size) = file_size {
-            self.total_size += size as u64;
+            self.total_size += size;
         }
         match file_date {
             Some(_) => self.with_date += 1,

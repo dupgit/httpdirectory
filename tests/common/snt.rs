@@ -233,14 +233,14 @@ const DEBIAN_SNT_INPUT: &str = r##"
 fn assert_debian_snt_entries(entries: &Vec<HttpDirectoryEntry>) {
     assert_eq!(entries.len(), 15);
 
-    assert_entry(&entries[0], &EntryType::ParentDirectory, "../", Some(0), "0000-00-00 00:00");
-    assert_entry(&entries[1], &EntryType::Directory, "dists", Some(0), "2025-09-06 10:15");
-    assert_entry(&entries[2], &EntryType::Directory, "doc", Some(0), "2025-10-19 14:12");
-    assert_entry(&entries[3], &EntryType::Directory, "indices", Some(0), "2025-10-19 14:59");
-    assert_entry(&entries[4], &EntryType::Directory, "pool", Some(0), "2022-10-05 17:09");
-    assert_entry(&entries[5], &EntryType::Directory, "project", Some(0), "2008-11-17 23:05");
-    assert_entry(&entries[6], &EntryType::Directory, "tools", Some(0), "2012-10-10 16:29");
-    assert_entry(&entries[7], &EntryType::Directory, "zzz-dists", Some(0), "2025-08-09 12:48");
+    assert_entry(&entries[0], &EntryType::ParentDirectory, "../", None, "0000-00-00 00:00");
+    assert_entry(&entries[1], &EntryType::Directory, "dists", None, "2025-09-06 10:15");
+    assert_entry(&entries[2], &EntryType::Directory, "doc", None, "2025-10-19 14:12");
+    assert_entry(&entries[3], &EntryType::Directory, "indices", None, "2025-10-19 14:59");
+    assert_entry(&entries[4], &EntryType::Directory, "pool", None, "2022-10-05 17:09");
+    assert_entry(&entries[5], &EntryType::Directory, "project", None, "2008-11-17 23:05");
+    assert_entry(&entries[6], &EntryType::Directory, "tools", None, "2012-10-10 16:29");
+    assert_entry(&entries[7], &EntryType::Directory, "zzz-dists", None, "2025-08-09 12:48");
     assert_entry(&entries[8], &EntryType::File, "README", Some(1201), "2025-09-06 12:15");
     assert_entry(&entries[9], &EntryType::File, "README.CD-manufacture", Some(1290), "2010-06-26 11:52");
     assert_entry(&entries[10], &EntryType::File, "README.html", Some(2919), "2025-09-06 12:15");

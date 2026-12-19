@@ -1,11 +1,8 @@
 use crate::{DATE_FORMAT, date::get_date_from_inputs};
 
 use jiff::civil::DateTime;
-use regex::Regex;
-use std::sync::LazyLock;
 use std::{cmp::Ordering, fmt};
-use tracing::{error, trace};
-use unwrap_unreachable::UnwrapUnreachable;
+use tracing::trace;
 
 /// Defines an Entry for a file or a directory
 #[derive(Debug, Clone)]
@@ -24,146 +21,58 @@ pub struct Entry {
 
     /// Computed size used for sorting. None if the size couldn't be
     /// extracted from `apparent_size`
-    size: Option<usize>,
+    size: Option<u64>,
 }
 
-// Direct capture of the size as a number and the unit (modifier)
-// using capture groups. There are 5 capture groups in that regex.
-// It does not capture the unit multiplier type if any (ie: i) for
-// now. See `capture_size_and_unit()` method.
-static SIZE_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)(\d*\.?\d*)\s*([kmgtp])i?b|(\d*\.?\d*)\s*([kmgtp]|b)|(\d*\.?\d*)").unreachable());
+/// Parses a size as printed by common autoindex pages into bytes.
+/// Conventions (matching Apache/nginx/lighttpd and `ls -lh` listings):
+///   * bare unit letter (`1.2K`, `34M`) or `iB` suffix (`1.2KiB`):
+///     powers of 1024
+///   * explicit `B` suffix (`1.2kB`, `3MB`): powers of 1000
+///   * no unit or `B`: plain bytes
+///
+/// The result is an estimate: servers round (`1.2K`), so it is not exact.
+/// Returns `None` on unrecognised input, including `-` (directories) or
+/// wrong unit specification (`1.2C`)
+fn apparent_size(size: &str) -> Option<u64> {
+    trace!("To be parsed: {size}");
+    let s = size.trim();
+    let split = s.find(|c: char| !(c.is_ascii_digit() || c == '.')).unwrap_or(s.len());
+    let (num, unit) = s.split_at(split);
+    let value: f64 = num.parse().ok()?; // rejects "", ".", "1.2.3"
 
-// @todo: be more accurate with the modifier that should
-// be 1000 for Kb and 1024 for KiB ?
-// This will never fail because of the regex. It may return None
-// when `size` string does not contain any number and the captured
-// number with unit 1 in case it could not capture any unit modifier
-// ie: wrong units will not be detected and answer may be wrong.
-// @todo: do we need to detect such error ?
-#[cfg_attr(feature = "hotpath", hotpath::measure)]
-fn capture_size_and_unit(size: &str) -> Option<(String, usize)> {
-    trace!("To be captured: {size}");
+    let unit = unit.trim_start().as_bytes();
+    let (exp, rest): (u32, &[u8]) = match unit.first().map(u8::to_ascii_lowercase) {
+        Some(b'k') => (1, &unit[1..]),
+        Some(b'm') => (2, &unit[1..]),
+        Some(b'g') => (3, &unit[1..]),
+        Some(b't') => (4, &unit[1..]),
+        Some(b'p') => (5, &unit[1..]),
+        _ => (0, unit),
+    };
 
-    let captured_modifier: usize;
-    let captured_size: String;
+    let base: u64 = match exp {
+        0 if rest.is_empty() || rest.eq_ignore_ascii_case(b"b") => 1,
+        0 => return None,
+        _ if rest.is_empty() || rest.eq_ignore_ascii_case(b"ib") => 1024,
+        _ if rest.eq_ignore_ascii_case(b"b") => 1000,
+        _ => return None,
+    };
 
-    if let Some(value) = SIZE_RE.captures(size) {
-        trace!("Captured some value: {value:?}");
-        let match_cap: usize = if value.get(1).is_some() {
-            1
-        } else if value.get(3).is_some() {
-            3
-        } else if value.get(5).is_some() {
-            5
-        } else {
-            return None;
-        };
+    // base will not exceed 1_125_899_906_842_624 (1024^5) (which means a file
+    // of more than a petabyte !)
+    #[allow(clippy::cast_precision_loss)]
+    let bytes = (value * base.checked_pow(exp)? as f64).round();
+    trace!("Parsed {size} as {bytes} bytes");
 
-        trace!("match group: {match_cap}");
-        if let Some(modifier) = value.get(match_cap + 1) {
-            captured_modifier = match modifier.as_str().chars().next() {
-                Some('b' | 'B') => 1,
-                Some('k' | 'K') => 1024,
-                Some('m' | 'M') => 1_048_576,
-                Some('g' | 'G') => 1_073_741_824,
-                Some('t' | 'T') => 1_099_511_627_776,
-                Some('p' | 'P') => 1_125_899_906_842_624,
-                _ => 0,
-            };
-        } else {
-            captured_modifier = 1;
-        }
-        trace!("modifier: {captured_modifier}");
-        if let Some(captured) = value.get(match_cap) {
-            captured_size = captured.as_str().to_string();
-            trace!("size: {captured_size}");
-            if captured_size.is_empty() {
-                None
-            } else {
-                Some((captured_size, captured_modifier))
-            }
-        } else {
-            None
-        }
-    } else {
-        trace!("Could not capture anything");
-        None
-    }
-}
-
-// new_size must contain a number with a dot ie: 423.3
-// real_size contains the value of a modifier: k or Kib stands for 1024 bytes
-// see capture_size_and_unit() function above.
-#[allow(clippy::cast_sign_loss)]
-#[allow(clippy::cast_possible_truncation)]
-fn parse_float_to_usize(new_size: &str, real_size: usize) -> Option<usize> {
-    match new_size.parse::<f64>() {
-        Ok(number) => {
-            if number.signum().is_finite()
-                && number < 18_446_744_073_709_551_615.0
-                && number > -18_446_744_073_709_551_615.0
-            {
-                // number is not Nan nor ∞
-                // We know that .abs() will return a positive value
-                // if number is greater than `usize::MAX` then number
-                // is truncated to usize::MAX
-                return Some(real_size * ((number.abs() * 10.0) as usize) / 10);
-            }
-            None
-        }
-        Err(e) => {
-            error!("error parsing '{new_size}' into usize: {e}");
-            None
-        }
-    }
-}
-
-fn parse_to_usize(new_size: &str, real_size: usize) -> Option<usize> {
-    match new_size.parse::<usize>() {
-        Ok(number) => Some(real_size * number),
-        Err(e) => {
-            error!("error parsing '{new_size}' into usize: {e}");
-            None
-        }
-    }
-}
-
-/// Returns the apparent size as a usize number.
-/// It is not an accurate size as 42K results in
-/// 42 * 1024 = 43008 (the real size in bytes may
-/// be a bit greater or a bit lower to this)
-/// In case the size is greater than `usize::MAX`
-/// it may be truncated to that value
-#[must_use]
-#[cfg_attr(feature = "hotpath", hotpath::measure)]
-pub fn apparent_size(size: &str) -> Option<usize> {
-    // Shortly determine if size is from a directory
-    if size.contains('-') {
-        return Some(0);
-    }
-
-    let real_size: usize;
-    let new_size: String;
-
-    match capture_size_and_unit(&size.to_lowercase()) {
-        Some((captured_size, captured_modifier)) => {
-            trace!("Detected size: {captured_size}, modifier: {captured_modifier}");
-            real_size = captured_modifier;
-            new_size = captured_size.trim().to_string();
-        }
-        None => {
-            return None;
-        }
-    }
-
-    if new_size.contains('.') {
-        return parse_float_to_usize(&new_size, real_size);
-    } else if !new_size.is_empty() {
-        return parse_to_usize(&new_size, real_size);
-    }
-
-    None
+    // Reject values that do not fit instead of saturating silently.
+    // Removing clippy's warning u64::MAX is not used to calculate something
+    // and we then know that bytes is castable to an `u64` without saturating
+    // and all values here are positive values.
+    #[allow(clippy::cast_precision_loss)]
+    #[allow(clippy::cast_possible_truncation)]
+    #[allow(clippy::cast_sign_loss)]
+    (bytes < u64::MAX as f64).then_some(bytes as u64)
 }
 
 impl Entry {
@@ -209,7 +118,7 @@ impl Entry {
     /// scraping the website. If it has been guessed correctly it will
     /// return Some(number) and None otherwise.
     #[must_use]
-    pub fn size(&self) -> Option<usize> {
+    pub fn size(&self) -> Option<u64> {
         self.size
     }
 
@@ -327,14 +236,14 @@ mod tests {
     fn test_apparent_size_modifier_tb() {
         let entry = Entry::new("name", "link", "2025-05-20 20:19", "1tB");
 
-        assert_eq!(entry.size, Some(1_099_511_627_776));
+        assert_eq!(entry.size, Some(1000000000000));
     }
 
     #[test]
     fn test_apparent_size_modifier_pb() {
         let entry = Entry::new("name", "link", "2025-05-20 20:19", "1Pb");
 
-        assert_eq!(entry.size, Some(1_125_899_906_842_624));
+        assert_eq!(entry.size, Some(1000000000000000));
     }
 
     #[test]
@@ -369,7 +278,7 @@ mod tests {
     fn test_apparent_size_wrong_modifier() {
         let entry = Entry::new("name", "link", "2025-05-20 20:19", "4 ÀiB");
 
-        assert_eq!(entry.size, Some(4));
+        assert_eq!(entry.size, None);
     }
 
     #[test]
@@ -383,7 +292,7 @@ mod tests {
     fn test_apparent_size_directory() {
         let entry = Entry::new("name", "link", "2025-05-20 20:19", " - ");
 
-        assert_eq!(entry.size, Some(0));
+        assert_eq!(entry.size, None);
     }
 
     #[test]
@@ -395,27 +304,25 @@ mod tests {
 
     #[test]
     fn test_capture_size_and_unit() {
-        use crate::entry::capture_size_and_unit;
-        if let Some((size, unit)) = capture_size_and_unit("12 Kib") {
-            assert_eq!(size, "12".to_string());
-            assert_eq!(unit, 1024);
-        }
+        use crate::entry::apparent_size;
+        let size = apparent_size("12 Kib");
+        assert!(size.is_some());
+        let size = size.unwrap();
+        assert_eq!(size, 12 * 1024);
     }
 
     #[test]
     fn test_capture_empty_size_and_unit() {
-        use crate::entry::capture_size_and_unit;
-        if let Some((size, unit)) = capture_size_and_unit("") {
-            panic!("This test should return None. We got {size} and {unit} !");
-        }
+        use crate::entry::apparent_size;
+        let size = apparent_size("");
+        assert!(size.is_none());
     }
 
     #[test]
     fn test_capture_wrong_size_and_unit() {
-        use crate::entry::capture_size_and_unit;
-        if let Some((size, unit)) = capture_size_and_unit("Not_A_Size") {
-            panic!("This test should return None. We got {size} and {unit} !");
-        }
+        use crate::entry::apparent_size;
+        let size = apparent_size("Not_A_Size");
+        assert!(size.is_none());
     }
 
     #[test]

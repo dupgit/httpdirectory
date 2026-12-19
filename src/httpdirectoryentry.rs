@@ -219,7 +219,7 @@ pub fn assert_entry(
     dir_entry: &HttpDirectoryEntry,
     entry_type: &EntryType,
     name: &str,
-    size: Option<usize>,
+    size: Option<u64>,
     date_str: &str,
 ) {
     // Use `cargo test --features test-output -- --nocapture` to show outputs while testing

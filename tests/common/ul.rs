@@ -36,21 +36,21 @@ const DEBIAN_UL_INPUT: &str = r##"
 fn assert_debian_ul_entries(entries: &Vec<HttpDirectoryEntry>) {
     assert_eq!(entries.len(), 15);
 
-    assert_entry(&entries[0], &EntryType::ParentDirectory, "Parent Directory", Some(0), "0000-00-00 00:00");
+    assert_entry(&entries[0], &EntryType::ParentDirectory, "Parent Directory", None, "0000-00-00 00:00");
     assert_entry(&entries[1], &EntryType::File, "README", None, "0000-00-00 00:00");
     assert_entry(&entries[2], &EntryType::File, "README.CD-manufacture", None, "0000-00-00 00:00");
     assert_entry(&entries[3], &EntryType::File, "README.html", None, "0000-00-00 00:00");
     assert_entry(&entries[4], &EntryType::File, "README.mirrors.html", None, "0000-00-00 00:00");
     assert_entry(&entries[5], &EntryType::File, "README.mirrors.txt", None, "0000-00-00 00:00");
-    assert_entry(&entries[6], &EntryType::Directory, "dists/", Some(0), "0000-00-00 00:00");
-    assert_entry(&entries[7], &EntryType::Directory, "doc/", Some(0), "0000-00-00 00:00");
+    assert_entry(&entries[6], &EntryType::Directory, "dists/", None, "0000-00-00 00:00");
+    assert_entry(&entries[7], &EntryType::Directory, "doc/", None, "0000-00-00 00:00");
     assert_entry(&entries[8], &EntryType::File, "extrafiles", None, "0000-00-00 00:00");
-    assert_entry(&entries[9], &EntryType::Directory, "indices/", Some(0), "0000-00-00 00:00");
+    assert_entry(&entries[9], &EntryType::Directory, "indices/", None, "0000-00-00 00:00");
     assert_entry(&entries[10], &EntryType::File, "ls-lR.gz", None, "0000-00-00 00:00");
-    assert_entry(&entries[11], &EntryType::Directory, "pool/", Some(0), "0000-00-00 00:00");
-    assert_entry(&entries[12], &EntryType::Directory, "project/", Some(0), "0000-00-00 00:00");
-    assert_entry(&entries[13], &EntryType::Directory, "tools/", Some(0), "0000-00-00 00:00");
-    assert_entry(&entries[14], &EntryType::Directory, "zzz-dists/", Some(0), "0000-00-00 00:00");
+    assert_entry(&entries[11], &EntryType::Directory, "pool/", None, "0000-00-00 00:00");
+    assert_entry(&entries[12], &EntryType::Directory, "project/", None, "0000-00-00 00:00");
+    assert_entry(&entries[13], &EntryType::Directory, "tools/", None, "0000-00-00 00:00");
+    assert_entry(&entries[14], &EntryType::Directory, "zzz-dists/", None, "0000-00-00 00:00");
 }
 
 #[allow(dead_code)]

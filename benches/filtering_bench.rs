@@ -1,4 +1,5 @@
 extern crate httpdirectory;
+
 use core::time::Duration;
 use criterion::{Criterion, criterion_group, criterion_main};
 use httpdirectory::entry::Entry;

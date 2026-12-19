@@ -1100,11 +1100,11 @@ fn assert_debian_archive_trafficmanager_net_entries(entries: &Vec<HttpDirectoryE
     assert_entry(&entries[5], &EntryType::Directory, "project/", None, "2008-11-17 23:05");
     assert_entry(&entries[6], &EntryType::Directory, "tools/", None, "2012-10-10 16:29");
     assert_entry(&entries[7], &EntryType::Directory, "zzz-dists/", None, "2023-10-07 11:07");
-    assert_entry(&entries[8], &EntryType::File, "extrafiles", Some(203776), "2025-05-31 14:26");
-    assert_entry(&entries[9], &EntryType::File, "ls-lR.gz", Some(15728640), "2025-05-31 14:18");
-    assert_entry(&entries[10], &EntryType::File, "README", Some(1228), "2025-05-17 08:29");
-    assert_entry(&entries[11], &EntryType::File, "README.CD-manufacture", Some(1331), "2010-06-26 09:52");
-    assert_entry(&entries[12], &EntryType::File, "README.html", Some(2867), "2025-05-17 08:29");
+    assert_entry(&entries[8], &EntryType::File, "extrafiles", Some(203_776), "2025-05-31 14:26");
+    assert_entry(&entries[9], &EntryType::File, "ls-lR.gz", Some(15_728_640), "2025-05-31 14:18");
+    assert_entry(&entries[10], &EntryType::File, "README", Some(1_229), "2025-05-17 08:29");
+    assert_entry(&entries[11], &EntryType::File, "README.CD-manufacture", Some(1_331), "2010-06-26 09:52");
+    assert_entry(&entries[12], &EntryType::File, "README.html", Some(2_867), "2025-05-17 08:29");
     assert_entry(&entries[13], &EntryType::File, "README.mirrors.html", Some(291), "2017-03-04 20:08");
     assert_entry(&entries[14], &EntryType::File, "README.mirrors.txt", Some(86), "2017-03-04 20:08");
 }

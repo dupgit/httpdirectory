@@ -1,11 +1,27 @@
+0.23.0
+ * BREAKING CHANGE:
+   * `Entry` size() now returns an `Option<u64>` instead of an
+     `Option<usize>`
+   * size is computed differently with the following conventions:
+     - bare unit letter (`1.2K`, `34M`) or `iB` suffix (`1.2KiB`):
+       powers of 1024
+     - explicit `B` suffix (`1.2kB`, `3MB`): powers of 1000
+     - no unit or `B`: plain bytes
+   * size is always an approximation and should be considered as never
+     exact
+ * updates dependencies versions
+ * ChangeLog modifications to highlight breaking changes
+ * refactor: avoid code duplication
+
 0.22.0
+ * BREAKING CHANGE:
+   * HttpDirectory now uses jiff instead of chrono. Entry date
+     is now a jiff::civil::DateTime instead of chrono::NaiveDateTime
  * try_parse_date() now uses a const vector filled once at compile time as
    it may only change at release time
  * as chrono is unmaintained some changes were made to migrate to jiff :
    * refactor: date parsing functions got their own module
    * removing abbreviated time zones before parsing a date
- * Breaking change: HttpDirectory now uses jiff instead of chrono. Entry date
-   is now a jiff::civil::DateTime instead of chrono::NaiveDateTime
  * refactor:
    * uses a single const for date format instead of multiple hard coded
      strings
@@ -19,7 +35,7 @@
  * versions bumps only
 
 0.21.0
- * refactor: Breaking change : size() method on `Entry` struct now
+ * BREAKING CHANGE: size() method on `Entry` struct now
    returns an Option<usize> instead of a usize. None indicates that
    the parsing could not get a valid usize number.
 
@@ -65,7 +81,7 @@
   * Minor updates on other crates
 
 0.19.0
-  * Breaking change:
+  * REAKING CHANGE:
     * Limits some snafu traits to the crate itself as it is not meant
       to be public
   * Stil (STatic Index Listing) website format is now recognized and
@@ -73,7 +89,7 @@
   * Updates hotpath to 0.11.0
 
 0.18.0
-  * Breaking changes:
+  * REAKING CHANGE:
     * Log library was replaced by tracing one
     * Error management is now done using snafu library: some error messages
       are different.
