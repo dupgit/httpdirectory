@@ -36,10 +36,7 @@ impl Stats {
 
     pub(crate) fn add_directory(&mut self, dir_date: Option<DateTime>) -> &Self {
         self.dirs += 1;
-        match dir_date {
-            Some(_) => self.with_date += 1,
-            None => self.without_date += 1,
-        }
+        self.count_date(dir_date);
         self
     }
 
@@ -48,11 +45,15 @@ impl Stats {
         if let Some(size) = file_size {
             self.total_size += size;
         }
+        self.count_date(file_date);
+        self
+    }
+
+    fn count_date(&mut self, file_date: Option<DateTime>) {
         match file_date {
             Some(_) => self.with_date += 1,
             None => self.without_date += 1,
         }
-        self
     }
 }
 
