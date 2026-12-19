@@ -3,40 +3,6 @@
   "version": "0.10.0",
   "entries": [
     {
-      "file": "src/entry.rs",
-      "function": "capture_size_and_unit",
-      "line": 45,
-      "cyclomatic": 15.0,
-      "coverage": 63.63636363636363,
-      "crap": 25.81893313298272,
-      "uncovered": [
-        {
-          "start": 47,
-          "end": 50
-        },
-        {
-          "start": 59,
-          "end": 62
-        },
-        {
-          "start": 72,
-          "end": 72
-        },
-        {
-          "start": 76,
-          "end": 76
-        },
-        {
-          "start": 83,
-          "end": 83
-        },
-        {
-          "start": 86,
-          "end": 91
-        }
-      ]
-    },
-    {
       "file": "src/scrapers/stil.rs",
       "function": "scrape_stil",
       "line": 28,
@@ -103,6 +69,32 @@
         {
           "start": 105,
           "end": 107
+        }
+      ]
+    },
+    {
+      "file": "src/entry.rs",
+      "function": "apparent_size",
+      "line": 37,
+      "cyclomatic": 16.0,
+      "coverage": 67.64705882352942,
+      "crap": 24.669244860573983,
+      "uncovered": [
+        {
+          "start": 43,
+          "end": 43
+        },
+        {
+          "start": 52,
+          "end": 53
+        },
+        {
+          "start": 59,
+          "end": 64
+        },
+        {
+          "start": 67,
+          "end": 69
         }
       ]
     },
@@ -309,24 +301,6 @@
       ]
     },
     {
-      "file": "src/entry.rs",
-      "function": "parse_float_to_usize",
-      "line": 100,
-      "cyclomatic": 6.0,
-      "coverage": 50.0,
-      "crap": 10.5,
-      "uncovered": [
-        {
-          "start": 106,
-          "end": 110
-        },
-        {
-          "start": 116,
-          "end": 119
-        }
-      ]
-    },
-    {
       "file": "src/detect.rs",
       "function": "SiteType::detect",
       "line": 86,
@@ -353,36 +327,6 @@
         {
           "start": 99,
           "end": 99
-        }
-      ]
-    },
-    {
-      "file": "src/entry.rs",
-      "function": "apparent_size",
-      "line": 140,
-      "cyclomatic": 6.0,
-      "coverage": 59.09090909090909,
-      "crap": 8.464688204357625,
-      "uncovered": [
-        {
-          "start": 143,
-          "end": 143
-        },
-        {
-          "start": 146,
-          "end": 146
-        },
-        {
-          "start": 154,
-          "end": 155
-        },
-        {
-          "start": 157,
-          "end": 158
-        },
-        {
-          "start": 164,
-          "end": 166
         }
       ]
     },
@@ -485,7 +429,7 @@
     {
       "file": "src/stats.rs",
       "function": "Stats::fmt",
-      "line": 60,
+      "line": 61,
       "cyclomatic": 7.0,
       "coverage": 100.0,
       "crap": 7.0
@@ -781,20 +725,6 @@
       ]
     },
     {
-      "file": "src/entry.rs",
-      "function": "parse_to_usize",
-      "line": 122,
-      "cyclomatic": 3.0,
-      "coverage": 44.44444444444444,
-      "crap": 4.5432098765432105,
-      "uncovered": [
-        {
-          "start": 125,
-          "end": 129
-        }
-      ]
-    },
-    {
       "file": "src/httpdirectory.rs",
       "function": "entries_from_body",
       "line": 302,
@@ -827,20 +757,6 @@
         {
           "start": 71,
           "end": 71
-        }
-      ]
-    },
-    {
-      "file": "src/stats.rs",
-      "function": "Stats::add_file",
-      "line": 46,
-      "cyclomatic": 4.0,
-      "coverage": 90.0,
-      "crap": 4.016,
-      "uncovered": [
-        {
-          "start": 50,
-          "end": 50
         }
       ]
     },
@@ -961,6 +877,34 @@
       ]
     },
     {
+      "file": "src/stats.rs",
+      "function": "Stats::count_date",
+      "line": 52,
+      "cyclomatic": 3.0,
+      "coverage": 83.33333333333334,
+      "crap": 3.0416666666666665,
+      "uncovered": [
+        {
+          "start": 56,
+          "end": 56
+        }
+      ]
+    },
+    {
+      "file": "src/entry.rs",
+      "function": "Entry::fmt",
+      "line": 175,
+      "cyclomatic": 3.0,
+      "coverage": 83.33333333333334,
+      "crap": 3.0416666666666665,
+      "uncovered": [
+        {
+          "start": 179,
+          "end": 179
+        }
+      ]
+    },
+    {
       "file": "src/httpdirectoryentry.rs",
       "function": "HttpDirectoryEntry::is_file",
       "line": 75,
@@ -1059,20 +1003,18 @@
       ]
     },
     {
-      "file": "src/stats.rs",
-      "function": "Stats::add_directory",
-      "line": 37,
-      "cyclomatic": 3.0,
-      "coverage": 100.0,
-      "crap": 3.0
-    },
-    {
       "file": "src/entry.rs",
-      "function": "Entry::fmt",
-      "line": 266,
-      "cyclomatic": 3.0,
-      "coverage": 100.0,
-      "crap": 3.0
+      "function": "Entry::cmp_by_size",
+      "line": 165,
+      "cyclomatic": 2.0,
+      "coverage": 57.14285714285714,
+      "crap": 2.314868804664723,
+      "uncovered": [
+        {
+          "start": 168,
+          "end": 170
+        }
+      ]
     },
     {
       "file": "src/detect.rs",
@@ -1170,61 +1112,43 @@
     },
     {
       "file": "src/entry.rs",
-      "function": "Entry::cmp_by_size",
-      "line": 256,
+      "function": "Entry::cmp_by_date",
+      "line": 155,
       "cyclomatic": 2.0,
-      "coverage": 80.0,
-      "crap": 2.032,
+      "coverage": 83.33333333333334,
+      "crap": 2.0185185185185186,
       "uncovered": [
         {
-          "start": 256,
-          "end": 256
+          "start": 158,
+          "end": 158
+        }
+      ]
+    },
+    {
+      "file": "src/stats.rs",
+      "function": "Stats::add_file",
+      "line": 43,
+      "cyclomatic": 2.0,
+      "coverage": 87.5,
+      "crap": 2.0078125,
+      "uncovered": [
+        {
+          "start": 47,
+          "end": 47
         }
       ]
     },
     {
       "file": "src/entry.rs",
       "function": "Entry::new",
-      "line": 172,
+      "line": 81,
       "cyclomatic": 2.0,
-      "coverage": 81.81818181818183,
-      "crap": 2.0240420736288502,
+      "coverage": 95.0,
+      "crap": 2.0005,
       "uncovered": [
         {
-          "start": 176,
-          "end": 178
-        },
-        {
-          "start": 180,
-          "end": 180
-        }
-      ]
-    },
-    {
-      "file": "src/entry.rs",
-      "function": "Entry::cmp_by_name",
-      "line": 236,
-      "cyclomatic": 2.0,
-      "coverage": 83.33333333333334,
-      "crap": 2.0185185185185186,
-      "uncovered": [
-        {
-          "start": 239,
-          "end": 239
-        }
-      ]
-    },
-    {
-      "file": "src/entry.rs",
-      "function": "Entry::cmp_by_date",
-      "line": 246,
-      "cyclomatic": 2.0,
-      "coverage": 83.33333333333334,
-      "crap": 2.0185185185185186,
-      "uncovered": [
-        {
-          "start": 249,
-          "end": 249
+          "start": 86,
+          "end": 86
         }
       ]
     },
@@ -1247,16 +1171,24 @@
     {
       "file": "src/entry.rs",
       "function": "Entry::link",
-      "line": 224,
+      "line": 133,
       "cyclomatic": 1.0,
       "coverage": 0.0,
       "crap": 2.0,
       "uncovered": [
         {
-          "start": 224,
-          "end": 226
+          "start": 133,
+          "end": 135
         }
       ]
+    },
+    {
+      "file": "src/entry.rs",
+      "function": "Entry::cmp_by_name",
+      "line": 145,
+      "cyclomatic": 2.0,
+      "coverage": 100.0,
+      "crap": 2.0
     },
     {
       "file": "src/error.rs",
@@ -1613,6 +1545,14 @@
       "crap": 1.0
     },
     {
+      "file": "src/stats.rs",
+      "function": "Stats::add_directory",
+      "line": 37,
+      "cyclomatic": 1.0,
+      "coverage": 100.0,
+      "crap": 1.0
+    },
+    {
       "file": "src/scrape.rs",
       "function": "extract_link",
       "line": 37,
@@ -1639,7 +1579,7 @@
     {
       "file": "src/entry.rs",
       "function": "Entry::apparent_size",
-      "line": 203,
+      "line": 112,
       "cyclomatic": 1.0,
       "coverage": 100.0,
       "crap": 1.0
@@ -1647,7 +1587,7 @@
     {
       "file": "src/entry.rs",
       "function": "Entry::size",
-      "line": 212,
+      "line": 121,
       "cyclomatic": 1.0,
       "coverage": 100.0,
       "crap": 1.0
@@ -1655,7 +1595,7 @@
     {
       "file": "src/entry.rs",
       "function": "Entry::name",
-      "line": 218,
+      "line": 127,
       "cyclomatic": 1.0,
       "coverage": 100.0,
       "crap": 1.0
@@ -1663,7 +1603,7 @@
     {
       "file": "src/entry.rs",
       "function": "Entry::date",
-      "line": 230,
+      "line": 139,
       "cyclomatic": 1.0,
       "coverage": 100.0,
       "crap": 1.0
