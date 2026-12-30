@@ -281,6 +281,29 @@ fn scrape_pre_simple(body: &str) -> Result<Vec<HttpDirectoryEntry>> {
     Ok(http_dir_entry)
 }
 
+// Trying to parse the HTML based on it's `PureHtml` detected type
+fn scrape_pure_html(html: PureHtml, body: &str) -> Result<Vec<HttpDirectoryEntry>> {
+    match html {
+        PureHtml::Table => {
+            info!("Body has <table> tag");
+            Ok(scrape_table(body))
+        }
+        PureHtml::Pre => {
+            info!("Body has <pre> tag");
+            let http_dir_entry = scrape_pre_with_img(body)?;
+            if http_dir_entry.is_empty() {
+                return Ok(scrape_pre_simple(body)?);
+            }
+
+            Ok(http_dir_entry)
+        }
+        PureHtml::Ul => {
+            info!("Body has no <table>, nor <pre> but <ul> tag");
+            scrape_ul(body)
+        }
+    }
+}
+
 // Parses `body` that should contain an HTML page / body
 // to recognize (if possible) entries of files, directories or
 // a parent directory and fill a vector of `HttpDirectoryEntry`
@@ -303,26 +326,10 @@ pub fn scrape_body(body: &str) -> Result<Vec<HttpDirectoryEntry>> {
             info!("Stil STatic Index List website detected");
             scrape_stil(body)
         }
-        SiteType::NotNamed(html) => match html {
-            PureHtml::Table => {
-                info!("Body has <table> tag");
-                Ok(scrape_table(body))
-            }
-            PureHtml::Pre => {
-                info!("Body has <pre> tag");
-                let http_dir_entry = scrape_pre_with_img(body)?;
-                if http_dir_entry.is_empty() {
-                    let http_dir_entry = scrape_pre_simple(body)?;
-                    Ok(http_dir_entry)
-                } else {
-                    Ok(http_dir_entry)
-                }
-            }
-            PureHtml::Ul => {
-                info!("Body has no <table>, nor <pre> but <ul> tag");
-                scrape_ul(body)
-            }
-        },
+        SiteType::NotNamed(html) => {
+            info!("Trying to parse pure HTML");
+            scrape_pure_html(html, body)
+        }
         SiteType::None => {
             warn!("Site type has not been detected: doing nothing");
             Ok(vec![])
