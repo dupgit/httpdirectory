@@ -27,6 +27,9 @@ check-commits:
 msrv:
     cargo msrv verify
 
+build:
+    cargo build --release
+
 # Bumps {patch} (major, minor or patch) version number and does a release
 bump patch: check-typos check-commits msrv
     # Ensures that the source code is correctly formatted -> it should not modify anything
@@ -108,3 +111,5 @@ clippy:
 # Run examples with hotpath feature
 example example="debug_me":
     cargo r --release --example {{ example }} --features=hotpath,hotpath-alloc
+
+dev: msrv check-typos build test bench example
