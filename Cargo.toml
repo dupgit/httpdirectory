@@ -31,8 +31,8 @@ test-helpers = []
 [dev-dependencies]
 httpmock = "0.9.1"
 criterion = { version = "0.8", features = ["html_reports"] }
-colored = { version = "3.0.0" }
-env_logger = "0.11.8"
+colored = { version = "3.1" }
+env_logger = "0.11"
 
 [[bench]]
 name = "filtering_bench"
