@@ -1,3 +1,12 @@
+0.23.1
+ * refactor:
+   * simplifying get_link_and_name() and scrape_body() functions
+   * removing unreachable() usage in favor of expect with a meaningful
+     message.
+ * bumps versions of dependencies - httpmock needs Rust 1.89 but this
+   is only needed for testing httpdirectory when developing within it
+   and not to use httpdirectory itself
+
 0.23.0
  * BREAKING CHANGE:
    * `Entry` size() now returns an `Option<u64>` instead of an
