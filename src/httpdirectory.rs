@@ -331,7 +331,6 @@ mod tests {
             httpdirectoryentry::{EntryType, assert_entry},
             stats::Stats,
         },
-        unwrap_unreachable::UnwrapUnreachable,
     };
 
     #[tokio::test]
@@ -429,9 +428,7 @@ DIR          -  2025-01-02 12:32  entry4
 
     #[test]
     fn test_httpdirectory_filter_by_name_simple_regex() {
-        // unreachable here is ok since we know this should not return anything else
-        // than Ok(httpdir) if it does it should panic as the test failed.
-        let httpdir = prepare_httpdir().filter_by_name("debian").unreachable();
+        let httpdir = prepare_httpdir().filter_by_name("debian").expect("`debian` is a valid Regex");
         assert_eq!(httpdir.len(), 2);
 
         let entries = httpdir.entries();
@@ -452,9 +449,9 @@ DIR          -  2025-01-02 12:32  entry4
 
     #[test]
     fn test_httpdirectory_filter_by_name_less_simple_regex() {
-        // unreachable here is ok since we know this should not return anything else
-        // than Ok(httpdir) if it does it should panic as the test failed.
-        let httpdir = prepare_httpdir().filter_by_name(r#"debian\d|entry|file\d"#).unreachable();
+        let httpdir = prepare_httpdir()
+            .filter_by_name(r#"debian\d|entry|file\d"#)
+            .expect(r#"`debian\d|entry|file\d` is a valid Regex"#);
         assert_eq!(httpdir.len(), 5);
 
         let entries = httpdir.entries();

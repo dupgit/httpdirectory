@@ -7,7 +7,6 @@ use crate::{
 
 use scraper::{ElementRef, Html, Selector};
 use tracing::{debug, info, trace, warn};
-use unwrap_unreachable::UnwrapUnreachable;
 
 // @todo: add some validation statistics to decide if
 // what we have been scraping is real data or not
@@ -18,7 +17,7 @@ use unwrap_unreachable::UnwrapUnreachable;
 // file list ("last modified", "modified" or "date")
 #[cfg_attr(feature = "hotpath", hotpath::measure)]
 pub(crate) fn are_table_headers_present(table: ElementRef) -> bool {
-    let th_selector = Selector::parse("th").unreachable();
+    let th_selector = Selector::parse("th").expect("`th` is a valid CSS selector group");
 
     let terms = ["last modified", "modified", "date", "modification time", "last modification"];
     if table.select(&th_selector).any(|th| {
@@ -88,10 +87,10 @@ pub(crate) fn build_entry<'a>(
 #[cfg_attr(feature = "hotpath", hotpath::measure)]
 pub(crate) fn scrape_table(body: &str) -> Vec<HttpDirectoryEntry> {
     let html = Html::parse_document(body);
-    let table_selector = Selector::parse("table").unreachable();
-    let row_selector = Selector::parse("tr").unreachable();
-    let col_selector = Selector::parse("td").unreachable();
-    let link_selector = Selector::parse("a").unreachable();
+    let table_selector = Selector::parse("table").expect("`table` is a valid CSS selector group");
+    let row_selector = Selector::parse("tr").expect("`tr` is a valid CSS selector group");
+    let col_selector = Selector::parse("td").expect("`td` is a valid CSS selector group");
+    let link_selector = Selector::parse("a").expect("`a` is a valid CSS selector group");
 
     html.select(&table_selector)
         .filter(|&table| are_table_headers_present(table))

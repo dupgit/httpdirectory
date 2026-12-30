@@ -5,7 +5,6 @@ use httpdirectory::{
 };
 
 use httpmock::prelude::*;
-use unwrap_unreachable::UnwrapUnreachable;
 
 const BSD_EXAMPLE_INPUT: &str = r##"
 <h1>Index of /pub/OpenBSD/</h1><hr><pre><a href="../">../</a>
@@ -273,9 +272,7 @@ pub async fn mock_pre_img_example() -> Result<(), Box<dyn std::error::Error>> {
     let files = httpdir.files();
     assert_eq!(files.len(), 68);
 
-    // unreachable is is fine as we know that "b" regex is
-    // a valid regex
-    let filtered = files.filter_by_name("amd64.img").unreachable();
+    let filtered = files.filter_by_name("amd64.img").expect("`amd64.img` is a valid Regex");
     let entries = filtered.entries();
 
     assert_eq!(filtered.len(), 1);

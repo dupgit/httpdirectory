@@ -5,7 +5,6 @@ use httpdirectory::{
 };
 
 use httpmock::prelude::*;
-use unwrap_unreachable::UnwrapUnreachable;
 
 const DEBIAN_EXAMPLE_INPUT: &str = r##"
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -185,9 +184,7 @@ pub async fn mock_debian_example() -> Result<(), Box<dyn std::error::Error>> {
     let dirs = httpdir.dirs();
     assert_eq!(dirs.len(), 11);
 
-    // unreachable is is fine as we know that "b" regex is
-    // a valid regex
-    let filtered = dirs.filter_by_name("b").unreachable();
+    let filtered = dirs.filter_by_name("b").expect("`b` is a valid Regex");
     let entries = filtered.entries();
 
     assert_eq!(entries.len(), 7);

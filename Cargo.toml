@@ -18,7 +18,6 @@ scraper = "0.29.0"
 tokio = { version = "1.44.2", features = ["macros", "rt-multi-thread"] }
 url = "2.5.4"
 hotpath = { version = "0.34", optional = true }
-unwrap_unreachable = "0.1.1"
 tracing = { version = "0.1.44", features = ["async-await"] }
 snafu = "0.9.0"
 jiff = "1.1.1"

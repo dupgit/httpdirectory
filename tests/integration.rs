@@ -2,7 +2,6 @@ extern crate httpdirectory;
 use httpdirectory::httpdirectory::HttpDirectory;
 
 use httpmock::prelude::*;
-use unwrap_unreachable::UnwrapUnreachable;
 mod common;
 
 #[tokio::test]
@@ -47,63 +46,63 @@ async fn test_empty_404_status() {
 /// Tests <table> tag
 #[tokio::test]
 pub async fn test_debian_example() {
-    common::table::run_debian_example().unreachable();
-    common::table::mock_debian_example().await.unreachable();
+    common::table::run_debian_example().expect("this test should not fail");
+    common::table::mock_debian_example().await.expect("this test should not fail");
 }
 
 /// Tests <table> tag with another format
 #[tokio::test]
 async fn test_old_bsd_example() {
-    common::table::run_first_old_bsd_example().unreachable();
-    common::table::run_second_old_bsd_example().unreachable();
-    common::table::mock_old_bsd_example().await.unreachable();
+    common::table::run_first_old_bsd_example().expect("this test should not fail");
+    common::table::run_second_old_bsd_example().expect("this test should not fail");
+    common::table::mock_old_bsd_example().await.expect("this test should not fail");
 }
 
 /// Tests <pre> tag with other formatted columns
 #[tokio::test]
 async fn test_bsd_example() {
-    common::pre::run_bsd_example().unreachable();
-    common::pre::mock_bsd_example().await.unreachable();
+    common::pre::run_bsd_example().expect("this test should not fail");
+    common::pre::mock_bsd_example().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_pre_img_example() {
-    common::pre::run_pre_img_example().unreachable();
-    common::pre::mock_pre_img_example().await.unreachable();
+    common::pre::run_pre_img_example().expect("this test should not fail");
+    common::pre::mock_pre_img_example().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_debian_archive_trafficmanager_net() {
-    common::traffic_manager::run_debian_archive_trafficmanager_net().unreachable();
-    common::traffic_manager::mock_debian_archive_trafficmanager_net().await.unreachable();
+    common::traffic_manager::run_debian_archive_trafficmanager_net().expect("this test should not fail");
+    common::traffic_manager::mock_debian_archive_trafficmanager_net().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_debian_h5ai() {
-    common::h5ai::run_debian_h5ai().unreachable();
-    common::h5ai::mock_debian_h5ai().await.unreachable();
+    common::h5ai::run_debian_h5ai().expect("this test should not fail");
+    common::h5ai::mock_debian_h5ai().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_debian_ul() {
-    common::ul::run_debian_ul().unreachable();
-    common::ul::mock_debian_ul().await.unreachable();
+    common::ul::run_debian_ul().expect("this test should not fail");
+    common::ul::mock_debian_ul().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_debian_snt() {
-    common::snt::run_debian_snt().unreachable();
-    common::snt::mock_debian_snt().await.unreachable();
+    common::snt::run_debian_snt().expect("this test should not fail");
+    common::snt::mock_debian_snt().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_stil_demo() {
-    common::stil::run_stil_demo().unreachable();
-    common::stil::mock_stil_demo().await.unreachable();
+    common::stil::run_stil_demo().expect("this test should not fail");
+    common::stil::mock_stil_demo().await.expect("this test should not fail");
 }
 
 #[tokio::test]
 async fn test_self_miniserve() {
-    common::miniserve::run_self_miniserve().unreachable();
-    common::miniserve::mock_self_miniserve().await.unreachable();
+    common::miniserve::run_self_miniserve().expect("this test should not fail");
+    common::miniserve::mock_self_miniserve().await.expect("this test should not fail");
 }
