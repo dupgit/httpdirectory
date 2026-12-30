@@ -200,30 +200,19 @@ fn get_date_and_size(line: &str) -> (&str, &str) {
 // Returns a tuple with the text of the link and the
 // linked text as name. Here : ("bionic/", "bionic/")
 pub fn get_link_and_name(column: &str) -> (&str, &str) {
-    if let Some(num) = column.find('>') {
-        let name = &column[num + 1..];
-        let link = match &column[0..num].strip_prefix(r#"<a href=""#) {
-            // Removing '<a href="' that prefixes the line
-            Some(link) => match link.strip_suffix(r#"""#) {
-                // Removing trailing " if any
-                Some(l) => l,
-                None => link,
-            },
-            None => match column[0..num].strip_suffix(r#"""#) {
-                // Removing trailing " if any
-                Some(l) => l,
-                None => &column[0..num],
-            },
-        };
-        let link = link.trim();
-        let name = name.trim();
-        trace!(" -> link: {link}, name: {name}");
-        (link, name)
-    } else {
-        let name = column.trim();
-        trace!(" -> link: , name: {name}");
-        ("", name)
-    }
+    let (link, name) = match column.split_once('>') {
+        Some((header, name)) => {
+            let link = header.strip_prefix(r#"<a href=""#).unwrap_or(header);
+            (link.strip_suffix('"').unwrap_or(link), name)
+        }
+        None => ("", column),
+    };
+
+    let link = link.trim();
+    let name = name.trim();
+
+    trace!(" -> link: {link}, name: {name}");
+    (link, name)
 }
 
 // Returns true if href vector contains
@@ -343,7 +332,7 @@ pub fn scrape_body(body: &str) -> Result<Vec<HttpDirectoryEntry>> {
 
 #[cfg(test)]
 mod test {
-    use super::is_this_a_real_header;
+    use super::{get_link_and_name, is_this_a_real_header};
 
     #[test]
     fn test_is_this_a_real_header() {
@@ -357,5 +346,45 @@ mod test {
         let href = vec!["Size", "Last modified", "Description", "Name"];
         let header = is_this_a_real_header(&href);
         assert!(!header);
+    }
+
+    #[test]
+    fn test_parses_expected_anchor() {
+        assert_eq!(get_link_and_name(r#"<a href="bionic/">name/"#), ("bionic/", "name/"));
+    }
+
+    #[test]
+    fn test_trims_link_and_name() {
+        assert_eq!(get_link_and_name(r#"<a href=" bionic/ "> name/ "#), ("bionic/", "name/"));
+    }
+
+    #[test]
+    fn test_returns_empty_link_when_there_is_no_greater_than() {
+        assert_eq!(get_link_and_name("  name/  "), ("", "name/"));
+    }
+
+    #[test]
+    fn test_returns_empty_link_and_name_for_empty_input() {
+        assert_eq!(get_link_and_name(""), ("", ""));
+    }
+
+    #[test]
+    fn test_strips_trailing_quote_when_prefix_is_missing() {
+        assert_eq!(get_link_and_name(r#"bionic/">name/"#), ("bionic/", "name/"));
+    }
+
+    #[test]
+    fn test_strips_prefix_when_trailing_quote_is_missing() {
+        assert_eq!(get_link_and_name(r#"<a href="bionic/>name/"#), ("bionic/", "name/"));
+    }
+
+    #[test]
+    fn test_keeps_header_as_name_when_prefix_and_trailing_quote_are_missing() {
+        assert_eq!(get_link_and_name("bionic/name/"), ("", "bionic/name/"));
+    }
+
+    #[test]
+    fn test_empty_link_and_name() {
+        assert_eq!(get_link_and_name(r#"<a href="">"#), ("", ""));
     }
 }
